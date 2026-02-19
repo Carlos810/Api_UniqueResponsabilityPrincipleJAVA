@@ -1,5 +1,6 @@
 package com.example.demo.MvcController;
 
+import com.example.demo.model.Factura;
 import com.example.demo.model.Pago;
 import com.example.demo.service.FacturaService;
 import com.example.demo.service.PagoService;
@@ -34,6 +35,10 @@ public class PagoMvcController {
                 ? pagoService.findById(id).orElseThrow()
                 : new Pago();
 
+        if (pago.getFactura() == null) {
+            pago.setFactura(new Factura());
+        }
+
         model.addAttribute("pago", pago);
         model.addAttribute("facturas", facturaService.findAll());
         model.addAttribute("action", id != null ? "edit" : "new");
@@ -64,16 +69,16 @@ public class PagoMvcController {
         model.addAttribute("pago", pago);
         return "pagos/show";
     }
-    @GetMapping("/activos")
-    public String listarActivos(Model model) {
-        model.addAttribute("facturas",
-                facturaService.findByActivo(1));
-        return "facturas/list";
-    }
-    @GetMapping("/inactivos")
-    public String listarInactivos(Model model) {
-        model.addAttribute("pagos",
-                pagoService.findByActivo(0));
-        return "pagos/list";
-    }
+//    @GetMapping("/activos")
+//    public String listarActivos(Model model) {
+//        model.addAttribute("facturas",
+//                facturaService.findByActivo(1));
+//        return "facturas/list";
+//    }
+//    @GetMapping("/inactivos")
+//    public String listarInactivos(Model model) {
+//        model.addAttribute("pagos",
+//                pagoService.findByActivo(0));
+//        return "pagos/list";
+//    }
 }

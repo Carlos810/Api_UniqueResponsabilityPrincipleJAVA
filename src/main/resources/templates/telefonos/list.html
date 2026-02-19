@@ -7,44 +7,60 @@
 </head>
 
 <body>
-<div class="container mt-4">
-    <h2 class="mb-3">Listado de Teléfonos</h2>
+<div class="container mt-5">
+    <h2 class="mb-4">Listado de Teléfonos</h2>
 
-    <a th:href="@{/web/telefonos/new}" class="btn btn-primary me-2">
-        Registrar Nuevo Teléfono
-    </a>
+    <div class="mb-3">
+        <a th:href="@{/web/telefonos/new}" class="btn btn-primary">
+            Nuevo Teléfono
+        </a>
 
-    <a th:href="@{/web/clientes}" class="btn btn-secondary">
-        Volver a Clientes
-    </a>
+        <a th:href="@{/web/telefonos}" class="btn btn-secondary">
+            Todos
+        </a>
 
-    <table class="table table-striped table-hover mt-3">
-        <thead class="table-dark">
-        <tr>
-            <th>ID Teléfono</th>
-            <th>Número</th>
-            <th>Cliente</th>
-            <th>Acciones</th>
-        </tr>
-        </thead>
+        <a th:href="@{/web/telefonos/activos}" class="btn btn-success">
+            Activos
+        </a>
 
-        <tbody>
-        <tr th:each="telefono : ${telefonos}">
-            <td th:text="${telefono.idTelefono}"></td>
-            <td th:text="${telefono.telefono}"></td>
-            <td th:text="${telefono.cliente != null ? telefono.cliente.nombre + ' ' + telefono.cliente.apellidoPaterno : 'N/A'}"></td>
-            <td>
-                <a th:href="@{/web/telefonos/edit/{id}(id=${telefono.idTelefono})}"
-                   class="btn btn-sm btn-info text-white">Editar</a>
+        <a th:href="@{/web/telefonos/inactivos}" class="btn btn-warning">
+            Inactivos
+        </a>
+    </div>
 
-                <a th:href="@{/web/telefonos/delete/{id}(id=${telefono.idTelefono})}"
-                   class="btn btn-sm btn-danger"
-                   onclick="return confirm('¿Eliminar este teléfono?');">Eliminar</a>
-            </td>
-        </tr>
-        </tbody>
-    </table>
-    <div th:replace="fragments/actionButtons :: navbar"></div>
+
+    <div class="table-responsive">
+        <table class="table table-hover table-bordered align-middle">
+            <thead class="table-dark">
+            <tr>
+                <th>ID Teléfono</th>
+                <th>Número</th>
+                <th>Cliente</th>
+                <th>Acciones</th>
+            </tr>
+            </thead>
+
+            <tbody>
+            <tr th:each="telefono : ${telefonos}">
+                <td th:text="${telefono.idTelefono}"></td>
+                <td th:text="${telefono.telefono}"></td>
+                <td th:text="${telefono.cliente != null ? telefono.cliente.nombre + ' ' + telefono.cliente.apellidoPaterno : 'N/A'}"></td>
+                <td>
+                    <a th:href="@{/web/telefonos/{id}(id=${telefono.idTelefono})}" class="btn btn-info btn-sm action-btn">Ver</a>
+                    <a th:href="@{/web/telefonos/edit/{id}(id=${telefono.idTelefono})}"
+                       class="btn btn-primary btn-sm action-btn">Editar</a>
+
+                    <a th:if="${telefono.activo == 1}" th:href="@{/web/telefonos/inactivar/{id}(id=${telefono.idTelefono})}"
+                       class="btn btn-warning btn-sm action-btn">Inactivar</a>
+                    <a th:if="${telefono.activo == 0}" th:href="@{/web/telefonos/activar/{id}(id=${telefono.idTelefono})}"
+                       class="btn btn-warning btn-sm action-btn">Activar</a>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+        <div th:replace="fragments/actionButtons :: navbar"></div>
+    </div>
+
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">

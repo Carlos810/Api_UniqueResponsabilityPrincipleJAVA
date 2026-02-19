@@ -4,6 +4,7 @@ package com.example.demo.model;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.*;
+import org.springframework.format.annotation.DateTimeFormat;
 
 import java.time.LocalDate;
 
@@ -31,6 +32,9 @@ public class Pago {
     @Column(name = "MONTO")
     private Double monto;
 
+
+
+    @DateTimeFormat(pattern = "yyyy-MM-dd")
     @Column(name = "FECHA_PAGO")
     private LocalDate fechaPago;
 

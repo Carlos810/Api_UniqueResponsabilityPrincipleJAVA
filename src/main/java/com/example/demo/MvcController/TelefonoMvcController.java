@@ -1,5 +1,6 @@
 package com.example.demo.MvcController;
 
+import com.example.demo.model.Cliente;
 import com.example.demo.model.Telefono;
 import com.example.demo.service.ClienteService;
 import com.example.demo.service.TelefonoService;
@@ -36,9 +37,14 @@ public class TelefonoMvcController {
         Telefono telefono = (id!= null)
                 ? _telefonoService.findById(id).orElseThrow( () -> new IllegalArgumentException("ID de telefono invalido: "+id))
                 : new Telefono();
+
+        // Inicializar cliente para evitar null
+        if (telefono.getCliente() == null) {
+            telefono.setCliente(new Cliente());
+        }
         model.addAttribute("telefono",telefono);
-        model.addAttribute("telefono",_clienteService.findAll());
-        model.addAttribute("telefono",id != null ? "edit":"new");
+        model.addAttribute("clientes", _clienteService.findAll());
+        model.addAttribute("action",id != null ? "edit":"new");
         return "telefonos/form";
     }
 
@@ -61,9 +67,16 @@ public class TelefonoMvcController {
     }
 
     //5.Eliminar
-    @GetMapping("/delete/{id}")
-    public String deleteTelefono(@PathVariable Long id){
-        _telefonoService.deleteById(id);
-        return "redirect:/web/telefonos";
-    }
+//    @GetMapping("/delete/{id}")
+//    public String deleteTelefono(@PathVariable Long id){
+//        _telefonoService.deleteById(id);
+//        return "redirect:/web/telefonos";
+//    }
+
+//    GetMapping("/inactivar/{id}")
+//        public String inactivarTelefono( @PathVariable Long id ){
+//        _telefonoService.
+//                return "redirect:/web/clientes";
+//    }
+
 }

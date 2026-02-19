@@ -65,6 +65,9 @@
                 </td>
 
                 <td class="text-center">
+                    <a th:href="@{/web/facturas/{id}(id=${factura.idFactura})}"
+                       class="btn btn-info btn-sm action-btn">Ver</a>
+
                     <a th:href="@{/web/facturas/edit/{id}(id=${factura.idFactura})}"
                        class="btn btn-primary btn-sm action-btn">Editar</a>
 
@@ -75,8 +78,8 @@
                     <a th:if="${factura.activo == 0}"
                        th:href="@{/web/facturas/activar/{id}(id=${factura.idFactura})}"
                        class="btn btn-success btn-sm action-btn">Activar</a>
-                    <a th:href="@{/web/facturas/{id}(id=${factura.idFactura})}"
-                       class="btn btn-info btn-sm action-btn">Ver</a>
+
+
 
                 </td>
             </tr>

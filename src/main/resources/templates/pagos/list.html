@@ -61,6 +61,9 @@
                 </td>
 
                 <td class="text-center">
+                    <a th:href="@{/web/pagos/{id}(id=${pago.idPago})}"
+                       class="btn btn-info btn-sm">Ver</a>
+
                     <a th:href="@{/web/pagos/edit/{id}(id=${pago.idPago})}"
                        class="btn btn-primary btn-sm">Editar</a>
 
@@ -71,9 +74,6 @@
                     <a th:if="${pago.activo == 0}"
                        th:href="@{/web/pagos/activar/{id}(id=${pago.idPago})}"
                        class="btn btn-success btn-sm">Activar</a>
-                    <a th:href="@{/web/pagos/{id}(id=${pago.idPago})}"
-                       class="btn btn-info btn-sm">Ver</a>
-
                 </td>
             </tr>
             </tbody>

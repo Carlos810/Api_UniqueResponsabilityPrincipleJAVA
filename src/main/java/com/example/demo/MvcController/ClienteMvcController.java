@@ -84,7 +84,7 @@ public class ClienteMvcController {
     // ============================
     // GET /web/clientes/{id}
     @GetMapping("/{id}")
-    public String showDetallesCliente(@PathVariable Long id, Model model) {
+    public String showDetallesCliente(@PathVariable(required=false) Long id, Model model) {
 
         // Usa el método que carga también los teléfonos (JOIN FETCH)
         Cliente cliente = clienteService.findByIdWithPhones(id)
