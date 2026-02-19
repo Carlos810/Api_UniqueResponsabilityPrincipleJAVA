@@ -1,0 +1,60 @@
+
+<style>
+  /* Fondo degradado profesional */
+  .custom-navbar {
+    background: linear-gradient(90deg, #1e3c72, #2a5298);
+  }
+
+  /* Fuente más moderna */
+  .navbar-brand {
+    letter-spacing: 1px;
+  }
+
+  /* Links personalizados */
+  .custom-link {
+    font-weight: 500;
+    transition: all 0.3s ease;
+    border-radius: 6px;
+    padding: 8px 14px;
+  }
+
+  /* Hover elegante */
+  .custom-link:hover {
+    background-color: rgba(255, 255, 255, 0.15);
+    transform: translateY(-2px);
+  }
+
+  /* Estado activo */
+  .custom-link.active {
+    background-color: rgba(255, 255, 255, 0.25);
+    font-weight: bold;
+  }
+</style>
+
+<nav th:fragment="navbar" class="navbar navbar-expand-lg navbar-dark bg-dark">
+  <div class="container-fluid">
+
+    <div class="collapse navbar-collapse">
+      <ul class="navbar-nav ms-auto">
+
+        <li class="nav-item">
+          <a class="nav-link" th:href="@{/web/clientes}">Clientes</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" th:href="@{/web/facturas}">Facturas</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" th:href="@{/web/pagos}">Pagos</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" th:href="@{/web/telefonos}">Teléfonos</a>
+        </li>
+
+      </ul>
+    </div>
+  </div>
+</nav>
+
